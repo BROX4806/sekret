@@ -12,8 +12,8 @@ $stats = [
 @endphp
 <div class="hero mb-4">
   <div class="small opacity-75">{{ now()->translatedFormat('l, d F Y') }}</div>
-  <h1 class="h3 mb-1">Halo, {{ strtok($u->name, ' ') }} </h1>
- <div class="opacity-75">Anggota aktif @if($u->jabatan) · {{ $u->jabatan }} @endif</div>
+  <h1 class="h3 mb-1">Halo, {{ strtok($u->name, ' ') }}</h1>
+  <div class="opacity-75">Anggota aktif @if($u->jabatan) · {{ $u->jabatan }} @endif</div>
 </div>
 
 <div class="row g-3 mb-4">

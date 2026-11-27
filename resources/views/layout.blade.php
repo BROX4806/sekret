@@ -32,4 +32,45 @@ h2,.h2{font-size:1.25rem}
 .avatar{border-radius:50%;background:#f3d3d6;color:var(--maroon);display:inline-grid;place-items:center;font-weight:700}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.25rem .85rem;font-size:.85rem;color:var(--mute)}
 .chip.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
-@media(max-width:768px)
+@media(max-width:768px){.shell{flex-direction:column}.side{width:100%;height:auto;position:static}}
+</style>
+</head>
+<body>
+@php
+$pengurus = auth()->user()->role === 'pengurus';
+$menu = $pengurus
+  ? [['dashboard','bi-house','Beranda'],['persetujuan','bi-patch-check','Persetujuan'],['inventaris','bi-box-seam','Kelola Inventaris'],['log','bi-arrow-left-right','Log Transaksi'],['profil','bi-person','Profil']]
+  : [['dashboard','bi-house','Beranda'],['inventaris','bi-box-seam','Inventaris'],['surat','bi-building','Peminjaman'],['profil','bi-person','Profil']];
+$menunggu = $pengurus ? \App\Models\BookingLetter::where('status','diajukan')->count() : 0;
+@endphp
+<div class="d-flex shell min-vh-100">
+  <nav class="side flex-shrink-0 d-flex flex-column py-4">
+    <div class="d-flex align-items-center gap-2 px-4 mb-4">
+      <div class="brand">S</div><div><div class="fw-bold lh-1">Sekret</div><small class="text-muted">Sekretariat Hub</small></div>
+    </div>
+    @foreach($menu as [$rt,$ic,$lb])
+      <a href="{{ route($rt) }}" class="nav-l {{ request()->routeIs($rt) ? 'on' : '' }}">
+        <i class="bi {{ $ic }}"></i>{{ $lb }}
+        @if($rt === 'persetujuan' && $menunggu)<span class="badge rounded-pill bg-danger ms-auto">{{ $menunggu }}</span>@endif
+      </a>
+    @endforeach
+    <form method="POST" action="{{ route('logout') }}" class="mt-auto px-3">@csrf
+      <button class="btn btn-outline-secondary btn-sm w-100"><i class="bi bi-box-arrow-right"></i> Keluar akun</button>
+    </form>
+  </nav>
+
+  <main class="flex-grow-1 p-4" style="min-width:0">
+    <div class="d-flex justify-content-end mb-3">
+      <a href="{{ route('profil') }}" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+        <div class="text-end lh-sm"><div class="fw-semibold small">{{ auth()->user()->name }}</div><small class="text-muted">{{ auth()->user()->role }}</small></div>
+        @include('partials.avatar', ['u' => auth()->user(), 'size' => 38])
+      </a>
+    </div>
+    @if(session('ok'))<div class="alert alert-success py-2">{{ session('ok') }}</div>@endif
+    @if($errors->any())<div class="alert alert-danger py-2">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
+    @yield('content')
+  </main>
+</div>
+@stack('scripts')
+</body>
+</html>

@@ -15,7 +15,7 @@ $label = ['aktif' => ['Sedang aktif', 'success'], 'akan' => ['Akan dipakai', 'wa
 <div class="hero mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
   <div>
     <div class="small opacity-75">{{ now()->translatedFormat('l, d F Y') }}</div>
-    <h1 class="h3 mb-1">Halo, {{ strtok($u->name, ' ') }} </h1>
+    <h1 class="h3 mb-1">Halo, {{ strtok($u->name, ' ') }}</h1>
     <div class="opacity-75">{{ $u->jabatan ?: 'Pengurus sekretariat' }}</div>
   </div>
   <div class="text-lg-end">
@@ -54,7 +54,7 @@ $label = ['aktif' => ['Sedang aktif', 'success'], 'akan' => ['Akan dipakai', 'wa
         </div>
         <div class="small text-muted mb-2">{{ $l->room->nama }} · {{ $l->user->name }} · {{ $l->tanggal->format('d/m/Y') }}, {{ substr($l->jam_mulai,0,5) }}–{{ substr($l->jam_selesai,0,5) }}</div>
         <div class="d-flex gap-2">
-          <form method="POST" action="{{ route('surat.status', $l) }}">@csrf @method('PATCH')
+          <form method="POST" action="{{ route('surat.status', $l) }}" onsubmit="return confirm('Setujui surat {{ $l->nomor_surat }}?')">@csrf @method('PATCH')
             <input type="hidden" name="status" value="disetujui">
             <button class="btn btn-sm btn-accent">Setujui</button>
           </form>
@@ -81,7 +81,7 @@ $label = ['aktif' => ['Sedang aktif', 'success'], 'akan' => ['Akan dipakai', 'wa
     @empty
       <div class="text-muted">Belum ada ruangan terdaftar.</div>
     @endforelse
-    </div>php artisan view
+    </div>
   </div></div>
 </div>
 @endsection
