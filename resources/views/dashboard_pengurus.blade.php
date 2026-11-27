@@ -15,7 +15,7 @@ $label = ['aktif' => ['Sedang aktif', 'success'], 'akan' => ['Akan dipakai', 'wa
 <div class="hero mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
   <div>
     <div class="small opacity-75">{{ now()->translatedFormat('l, d F Y') }}</div>
-    <h1 class="h3 mb-1">Halo, {{ strtok($u->name, ' ') }} 👋</h1>
+    <h1 class="h3 mb-1">Halo, {{ strtok($u->name, ' ') }} </h1>
     <div class="opacity-75">{{ $u->jabatan ?: 'Pengurus sekretariat' }}</div>
   </div>
   <div class="text-lg-end">
