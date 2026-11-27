@@ -81,7 +81,7 @@ $label = ['aktif' => ['Sedang aktif', 'success'], 'akan' => ['Akan dipakai', 'wa
     @empty
       <div class="text-muted">Belum ada ruangan terdaftar.</div>
     @endforelse
-    </div>
+    </div>php artisan view
   </div></div>
 </div>
 @endsection
